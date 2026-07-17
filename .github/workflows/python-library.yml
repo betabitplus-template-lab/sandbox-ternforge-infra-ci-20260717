@@ -1,0 +1,24 @@
+name: Python library / required
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  required:
+    name: python-library-required
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --all-groups
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run pyright
+      - run: uv run pytest
+      - run: uv build
